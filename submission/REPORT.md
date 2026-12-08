@@ -12,7 +12,7 @@ Model: [điền, ví dụ Qwen3-8B] · Ngày đo: [điền]
 | Bản quant khuyến nghị | [điền tên file] | `results/quant.json` |
 | Số slot (-np) | [điền] | `results/sweep.json` |
 | Knee dưới SLO (req/s) | [điền] | `results/sweep.json` |
-| SLO đã ghi trước khi đo | TTFT p95 ≤ [điền] s · ITL ≤ [điền] ms | |
+| SLO đã ghi trước khi đo | TTFT p95 ≤ 2 s · ITL ≤ 100 ms | ghi và commit trước khi chạy `steps/4_sweep.py` |
 
 ## 1 · KV calculator
 
@@ -44,6 +44,8 @@ Q4_K_M qua cả cửa 1 (KLD 0,0123, thấp hơn ngưỡng khoảng 4 lần; top
 ![Quant ladder](../results/quant.svg)
 
 ## 4 · Knee
+
+SLO ghi trước khi đo: TTFT p95 ≤ 2 s, ITL ≤ 100 ms. Dự đoán trước khi đo: `-np 2` cho knee cao nhất; `-np 4` không cao hơn vì với Qwen3-8B GPU của M2 có thể đã gần hết sức ở 2 slot, thêm slot chỉ làm mỗi bước decode chậm hơn.
 
 [điền: p95 TTFT theo rate cho từng -np, knee của từng đường, đổi lại ITL thế nào khi thêm slot.]
 
