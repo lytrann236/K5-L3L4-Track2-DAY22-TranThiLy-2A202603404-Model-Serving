@@ -20,7 +20,7 @@ Model: [điền, ví dụ Qwen3-8B] · Ngày đo: [điền]
 
 ## 2 · Thứ tự prompt
 
-[điền: TTFT trung vị của A, B (reuse 0), B (reuse 256) và cache_n. Trước khi đo bạn dự đoán gì? Kết quả có khác dự đoán không, vì sao?]
+Dự đoán trước khi đo: B chậm hơn A rất nhiều vì giờ đặt ở đầu làm prefix cache không khớp từ token đầu tiên, nên mỗi lượt phải prefill lại gần hết 3k token; `--cache-reuse 256` cứu được B vì server có thể dùng lại khối cố định phía sau.
 
 ![TTFT theo lượt](../results/prompt_order.svg)
 
