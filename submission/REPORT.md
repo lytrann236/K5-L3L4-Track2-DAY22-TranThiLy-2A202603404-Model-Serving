@@ -30,7 +30,16 @@ Kết quả (`results/prompt_order.json`, Qwen3-8B Q4_K_M, -np 1, 20 lượt): T
 
 Ngưỡng (đã ghi trong `submission/gate.json` trước khi đo): [điền ba ngưỡng và một câu lý do]
 
-[điền: bảng kích thước, tg t/s ± độ lệch, pp t/s, mean KLD, same-top %, điểm tiếng Việt, qua/trượt gate. Quant tăng tốc pha nào, không tăng tốc pha nào?]
+Ngưỡng (ghi trong `submission/gate.json` và commit trước khi đo): mean KLD ≤ 0,05 · trùng top-1 ≥ 90 % · mất tối đa 7 điểm trên 30 task tiếng Việt. Lý do: Qwen3-8B chịu nén tốt hơn 0.6B nên đặt chặt hơn ví dụ GV; 1 câu (3,3 điểm) nằm trong nhiễu của 30 câu nên cho phép mất tối đa 2 câu.
+
+Base logits: chưa nhận được file `Qwen3-8B-base.kld` của GV, laptop 16 GB không chạy được BF16, nên em tự tính base từ Q8_0 (`--base-model models/Qwen3-8B-Q8_0.gguf`, 8 chunk × 512 token). Cửa 1 vì vậy đo Q4_K_M so với Q8_0, không phải so với bản 16 bit; Q8_0 so với chính nó cho KLD 0 và 100 % là hiển nhiên.
+
+| model | GiB | tg128 t/s (×5) | pp512 t/s | mean KLD | top-1 % | tiếng Việt | gate |
+|---|---:|---:|---:|---:|---:|---:|---|
+| Qwen3-8B-Q4_K_M | 4,68 | 18,3 ± 0,2 | 176 | 0,0123 | 91,6 | 24/30 | qua |
+| Qwen3-8B-Q8_0 | 8,11 | 10,6 ± 0,3 | 196 | 0 (base) | 100 (base) | 24/30 | qua |
+
+Q4_K_M qua cả cửa 1 (KLD 0,0123, thấp hơn ngưỡng khoảng 4 lần; top-1 91,6 %, chỉ dư 1,6 điểm) và cửa 3 (24/30, bằng Q8_0). Quant tăng tốc decode 1,73 lần (18,3 so với 10,6 t/s) vì mỗi token sinh ra phải đọc toàn bộ trọng số, Q4 nhẹ hơn khoảng 42 % nên đọc ít hơn (pha decode bị giới hạn bởi băng thông bộ nhớ). Prefill không nhanh hơn, còn hơi chậm hơn (176 so với 196 t/s), vì prefill xử lý nhiều token một lúc nên bị giới hạn bởi sức tính, và Q4 tốn thêm công giải nén trọng số.
 
 ![Quant ladder](../results/quant.svg)
 
