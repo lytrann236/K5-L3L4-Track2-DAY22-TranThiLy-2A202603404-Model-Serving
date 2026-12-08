@@ -1,6 +1,6 @@
 {
- "max_mean_kld": null,
- "min_same_top_pct": null,
- "max_vi_drop_pts": null,
- "why": ""
+ "max_mean_kld": 0.05,
+ "min_same_top_pct": 90,
+ "max_vi_drop_pts": 7,
+ "why": "Qwen3-8B chịu nén tốt hơn 0.6B nên KLD và top-1 đặt chặt hơn ví dụ GV; cho phép mất tối đa 2/30 câu tiếng Việt vì 1 câu (3,3 điểm) nằm trong nhiễu của tập 30 câu."
 }
